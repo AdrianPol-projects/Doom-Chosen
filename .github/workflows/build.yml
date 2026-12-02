@@ -281,7 +281,8 @@ jobs:
   release:
     name: Release
     needs: [build, macos-universal]
-    if: startsWith(github.ref, 'refs/tags/v')
+    # the macOS runners are sometimes cancelled: release Windows and Linux anyway
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -295,7 +296,7 @@ jobs:
         run: |
           mkdir dist
           cp artifacts/Win-64/*.zip dist/DoomChosen-windows-x64.zip
-          cp artifacts/MacOS-universal/*.zip dist/DoomChosen-macos-universal.zip
+          cp artifacts/MacOS-universal/*.zip dist/DoomChosen-macos-universal.zip || true
           cp artifacts/AppImage/*.AppImage dist/DoomChosen-linux-x86_64.AppImage
 
       - uses: softprops/action-gh-release@v2

@@ -164,7 +164,8 @@ void listLobbies(const std::string &all)
         size_t e = all.find('\n', p + 1);
         std::string line = all.substr(p + 1, e == std::string::npos ? std::string::npos : e - p - 1);
         p = e;
-        if (msgField(line, 6).compare(0, strlen(E.name), E.name))
+        // only this port's lobbies of the same game (IWAD, game folder)
+        if (msgField(line, 6).compare(0, strlen(E.name), E.name) || msgField(line, 5) != gameDir())
             continue;
         bool const playing = msgField(line, 4) != "waiting", locked = msgField(line, 8) == "1";
         say("\"%s\": host %s, %s/%s players, %s%s%s%s", msgField(line, 0).c_str(), msgField(line, 1).c_str(),

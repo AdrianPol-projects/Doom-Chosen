@@ -601,6 +601,7 @@ void relayThread(void)
 
     WsClient ws;
     std::map<int, sock_t> peers;  // host: remote player id -> local socket towards the ENet server
+    std::map<int, int> peerPorts;  // where the game server answered each peer from
     sock_t client = kBadSocket;    // joining player: socket the local ENet client talks to
     sockaddr_in clientAddr = {};
     bool bClientKnown = false;
@@ -694,8 +695,14 @@ void relayThread(void)
             if (!FD_ISSET(p.second, &rd))
                 continue;
             int n;
-            while ((n = recv(p.second, (char *)dgram + 1, sizeof(dgram) - 1, 0)) > 0)
+            sockaddr_in from;
+            socklen_t fl = sizeof(from);
+            while ((n = recvfrom(p.second, (char *)dgram + 1, sizeof(dgram) - 1, 0, (sockaddr *)&from, &fl)) > 0)
             {
+                // a game server that answers from another port (NetQuake gives every player a socket of
+                // its own) gets this player's next datagrams on that port
+                peerPorts[p.first] = ntohs(from.sin_port);
+                fl = sizeof(from);
                 dgram[0] = (uint8_t)p.first;
                 ws.frame(2, dgram, n + 1);
                 g_relay.traffic++;
@@ -746,7 +753,8 @@ void relayThread(void)
                         sockaddr_in to = {};
                         to.sin_family = AF_INET;
                         to.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-                        to.sin_port = htons((uint16_t)g_relay.hostGamePort);
+                        auto pp = peerPorts.find(it->first);
+                        to.sin_port = htons((uint16_t)(pp != peerPorts.end() ? pp->second : (int)g_relay.hostGamePort));
                         sendto(it->second, msg.data() + 1, (int)msg.size() - 1, 0, (sockaddr *)&to, sizeof(to));
                     }
                 }
@@ -765,6 +773,7 @@ void relayThread(void)
             }
             else if (cmd == "peer_leave")
             {
+                peerPorts.erase(atoi(field(msg, 1).c_str()));
                 auto it = peers.find(atoi(field(msg, 1).c_str()));
                 if (it != peers.end())
                 {
