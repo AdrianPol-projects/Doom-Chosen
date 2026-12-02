@@ -1,0 +1,689 @@
+{
+  "type": "hud",
+  "version": "1.0.0",
+  "data":
+  {
+    "hudfonts": [
+      {
+        "name": "Console",
+        "stem": "STCFN",
+        "type": 2
+      },
+      {
+        "name": "Digits",
+        "stem": "DIG",
+        "type": 0
+      }
+    ],
+    "fullscreen_components": [
+      {
+        "component": {
+          "x": 2,
+          "y": 48,
+          "alignment": 64,
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "conditions": [
+            {
+              "condition": 19,
+              "param": 3,
+              "param2": 0
+            }
+          ],
+          "children": [],
+          "type": "stat_totals",
+          "font": "Digits",
+          "vertical": true,
+          "duration": 4.0
+        }
+      },
+      {
+        "component": {
+          "x": 2,
+          "y": 40,
+          "alignment": 64,
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "conditions": [
+            {
+              "condition": 19,
+              "param": 3,
+              "param2": 0
+            }
+          ],
+          "children": [],
+          "type": "time",
+          "font": "Digits",
+          "vertical": false,
+          "duration": 4.0
+        }
+      },
+      {
+        "component": {
+          "x": 318,
+          "y": 8,
+          "alignment": 130,
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "conditions": [
+            {
+              "condition": 19,
+              "param": 4,
+              "param2": 0
+            }
+          ],
+          "children": [],
+          "type": "coordinates",
+          "font": "Digits",
+          "vertical": false,
+          "duration": 4.0
+        }
+      },
+      {
+        "component": {
+          "x": 256,
+          "y": 8,
+          "alignment": 128,
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "conditions": [
+            {
+              "condition": 19,
+              "param": 3,
+              "param2": 0
+            }
+          ],
+          "children": [],
+          "type": "coordinates",
+          "font": "Digits",
+          "vertical": true,
+          "duration": 4.0
+        }
+      },
+      {
+        "component": {
+          "x": 318,
+          "y": 0,
+          "alignment": 130,
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "conditions": [],
+          "children": [],
+          "type": "fps_counter",
+          "font": "Digits",
+          "vertical": false,
+          "duration": 4.0
+        }
+      },
+      {
+        "component": {
+          "x": 2,
+          "y": 8,
+          "alignment": 0,
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "conditions": [],
+          "children": [],
+          "type": "render_stats",
+          "font": "Digits",
+          "vertical": false,
+          "duration": 4.0
+        }
+      },
+      {
+        "component": {
+          "x": 318,
+          "y": 167,
+          "alignment": 138,
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "conditions": [],
+          "children": [],
+          "type": "command_history",
+          "font": "Digits",
+          "vertical": false,
+          "duration": 4.0
+        }
+      },
+      {
+        "component": {
+          "x": 160,
+          "y": 167,
+          "alignment": 9,
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "conditions": [],
+          "children": [],
+          "type": "speedometer",
+          "font": "Digits",
+          "vertical": false,
+          "duration": 4.0
+        }
+      },
+      {
+        "component": {
+          "x": 0,
+          "y": 0,
+          "alignment": 64,
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "conditions": [],
+          "children": [],
+          "type": "message",
+          "font": "Console",
+          "vertical": false,
+          "duration": 4.0
+        }
+      },
+      {
+        "component": {
+          "x": 160,
+          "y": 68,
+          "alignment": 1,
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "conditions": [],
+          "children": [],
+          "type": "announce_level_title",
+          "font": "Console",
+          "vertical": false,
+          "duration": 2.5
+        }
+      },
+      {
+        "list": {
+          "x": 0,
+          "y": 8,
+          "alignment": 64,
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "conditions": [],
+          "children": [
+            {
+              "component": {
+                "x": 0,
+                "y": 0,
+                "alignment": 0,
+                "tranmap": null,
+                "translation": "CRGOLD",
+                "translucency": false,
+                "conditions": [],
+                "children": [],
+                "type": "chat",
+                "font": "Console",
+                "vertical": false,
+                "duration": 4.0
+              }
+            },
+            {
+              "minimap": {
+                "x": 2,
+                "y": 1,
+                "alignment": 0,
+                "tranmap": null,
+                "translation": null,
+                "translucency": false,
+                "conditions": [],
+                "children": [],
+                "width": 72,
+                "height": 60,
+                "background": 1,
+                "scale": 1.0
+              }
+            }
+          ],
+          "horizontal": false,
+          "spacing": 0
+        }
+      },
+      {
+        "component": {
+          "x": 0,
+          "y": 154,
+          "alignment": 64,
+          "tranmap": null,
+          "translation": "CRGOLD",
+          "translucency": false,
+          "conditions": [
+            {
+              "condition": 19,
+              "param": 2,
+              "param2": 0
+            }
+          ],
+          "children": [],
+          "type": "level_title",
+          "font": "Console",
+          "vertical": false,
+          "duration": 4.0
+        }
+      },
+      {
+        "list": {
+          "x": 2,
+          "y": 161,
+          "alignment": 72,
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "conditions": [],
+          "children": [
+            {
+              "component": {
+                "x": 0,
+                "y": 0,
+                "alignment": 0,
+                "tranmap": null,
+                "translation": null,
+                "translucency": false,
+                "conditions": [
+                  {
+                    "condition": 19,
+                    "param": 4,
+                    "param2": 0
+                  }
+                ],
+                "children": [],
+                "type": "time",
+                "font": "Digits",
+                "vertical": false,
+                "duration": 4.0
+              }
+            },
+            {
+              "component": {
+                "x": 0,
+                "y": 0,
+                "alignment": 0,
+                "tranmap": null,
+                "translation": null,
+                "translucency": false,
+                "conditions": [
+                  {
+                    "condition": 19,
+                    "param": 4,
+                    "param2": 0
+                  }
+                ],
+                "children": [],
+                "type": "stat_totals",
+                "font": "Digits",
+                "vertical": false,
+                "duration": 4.0
+              }
+            }
+          ],
+          "horizontal": false,
+          "spacing": 0
+        }
+      },
+      {
+        "carousel": {
+          "x": 0,
+          "y": 18,
+          "alignment": 0,
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "conditions": [],
+          "children": []
+        }
+      }
+    ],
+    "components": [
+      {
+        "component":
+        {
+          "alignment": 64,
+          "children": [],
+          "conditions": [
+            {
+              "condition": 19,
+              "param": 3,
+              "param2": 0
+            }
+          ],
+          "duration": 4.0,
+          "font": "Digits",
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "type": "stat_totals",
+          "vertical": true,
+          "x": 2,
+          "y": -150
+        }
+      },
+      {
+        "component":
+        {
+          "alignment": 64,
+          "children": [],
+          "conditions": [
+            {
+              "condition": 19,
+              "param": 3,
+              "param2": 0
+            }
+          ],
+          "duration": 4.0,
+          "font": "Digits",
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "type": "time",
+          "vertical": false,
+          "x": 2,
+          "y": -118
+        }
+      },
+      {
+        "component":
+        {
+          "alignment": 130,
+          "children": [],
+          "conditions": [
+            {
+              "condition": 19,
+              "param": 4,
+              "param2": 0
+            }
+          ],
+          "duration": 4.0,
+          "font": "Digits",
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "type": "coordinates",
+          "vertical": false,
+          "x": 318,
+          "y": -160
+        }
+      },
+      {
+        "component":
+        {
+          "alignment": 128,
+          "children": [],
+          "conditions": [
+            {
+              "condition": 19,
+              "param": 3,
+              "param2": 0
+            }
+          ],
+          "duration": 4.0,
+          "font": "Digits",
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "type": "coordinates",
+          "vertical": true,
+          "x": 256,
+          "y": -160
+        }
+      },
+      {
+        "component":
+        {
+          "alignment": 130,
+          "children": [],
+          "conditions": [],
+          "duration": 4.0,
+          "font": "Digits",
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "type": "fps_counter",
+          "vertical": false,
+          "x": 318,
+          "y": -168
+        }
+      },
+      {
+        "component":
+        {
+          "alignment": 0,
+          "children": [],
+          "conditions": [],
+          "duration": 4.0,
+          "font": "Digits",
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "type": "render_stats",
+          "vertical": false,
+          "x": 2,
+          "y": -160
+        }
+      },
+      {
+        "component":
+        {
+          "alignment": 138,
+          "children": [],
+          "conditions": [],
+          "duration": 4.0,
+          "font": "Digits",
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "type": "command_history",
+          "vertical": false,
+          "x": 318,
+          "y": -1
+        }
+      },
+      {
+        "component":
+        {
+          "alignment": 9,
+          "children": [],
+          "conditions": [],
+          "duration": 4.0,
+          "font": "Digits",
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "type": "speedometer",
+          "vertical": false,
+          "x": 160,
+          "y": -1
+        }
+      },
+      {
+        "component":
+        {
+          "alignment": 64,
+          "children": [],
+          "conditions": [],
+          "duration": 4.0,
+          "font": "Console",
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "type": "message",
+          "vertical": false,
+          "x": 0,
+          "y": -168
+        }
+      },
+      {
+        "component":
+        {
+          "alignment": 1,
+          "children": [],
+          "conditions": [],
+          "duration": 2.5,
+          "font": "Console",
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "type": "announce_level_title",
+          "vertical": false,
+          "x": 160,
+          "y": -116
+        }
+      },
+      {
+        "list":
+        {
+          "alignment": 64,
+          "children": [
+            {
+              "component":
+              {
+                "alignment": 0,
+                "children": [],
+                "conditions": [],
+                "duration": 4.0,
+                "font": "Console",
+                "tranmap": null,
+                "translation": "CRGOLD",
+                "translucency": false,
+                "type": "chat",
+                "vertical": false,
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "minimap":
+              {
+                "alignment": 0,
+                "background": 1,
+                "children": [],
+                "conditions": [],
+                "height": 60,
+                "scale": 1.0,
+                "tranmap": null,
+                "translation": null,
+                "translucency": false,
+                "width": 72,
+                "x": 2,
+                "y": 1
+              }
+            }
+          ],
+          "conditions": [],
+          "horizontal": false,
+          "spacing": 0,
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "x": 0,
+          "y": -160
+        }
+      },
+      {
+        "component":
+        {
+          "alignment": 72,
+          "children": [],
+          "conditions": [
+            {
+              "condition": 19,
+              "param": 3,
+              "param2": 0
+            }
+          ],
+          "duration": 4.0,
+          "font": "Console",
+          "tranmap": null,
+          "translation": "CRGOLD",
+          "translucency": false,
+          "type": "level_title",
+          "vertical": false,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "list":
+        {
+          "alignment": 72,
+          "children": [
+            {
+              "component":
+              {
+                "alignment": 0,
+                "children": [],
+                "conditions": [
+                  {
+                    "condition": 19,
+                    "param": 4,
+                    "param2": 0
+                  }
+                ],
+                "duration": 4.0,
+                "font": "Digits",
+                "tranmap": null,
+                "translation": null,
+                "translucency": false,
+                "type": "time",
+                "vertical": false,
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "component":
+              {
+                "alignment": 0,
+                "children": [],
+                "conditions": [
+                  {
+                    "condition": 19,
+                    "param": 4,
+                    "param2": 0
+                  }
+                ],
+                "duration": 4.0,
+                "font": "Digits",
+                "tranmap": null,
+                "translation": null,
+                "translucency": false,
+                "type": "stat_totals",
+                "vertical": false,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "conditions": [],
+          "horizontal": false,
+          "spacing": 0,
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "x": 2,
+          "y": 0
+        }
+      },
+      {
+        "carousel":
+        {
+          "alignment": 0,
+          "children": [],
+          "conditions": [],
+          "tranmap": null,
+          "translation": null,
+          "translucency": false,
+          "x": 0,
+          "y": -150
+        }
+      }
+    ]
+  }
+}

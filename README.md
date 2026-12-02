@@ -1,0 +1,55 @@
+# Doom Chosen
+
+**Classic Doom with online lobbies through a server of its own (no port forwarding), bots and a live
+game dashboard**: the idea of [NotBlood Chosen](https://github.com/AdrianPol-projects/NotBlood-Chosen),
+Duke3D Chosen and Half-Life Chosen, for Doom.
+
+It is [Woof!](https://github.com/fabiangreffrath/woof) (`README-Woof.md`), a Boom/MBF21 source port that
+plays **The Ultimate Doom, Doom II, Final Doom (TNT: Evilution, The Plutonia Experiment), Freedoom,
+Chex Quest, Hacx, Rekkr** and the PWADs made for them (vanilla, limit-removing, Boom, MBF, MBF21,
+UMAPINFO, DEHACKED), with Woof!'s own multiplayer menu and network code, plus:
+
+- **Online lobbies**: Options > Multiplayer. *Create Game* with **Online Lobby** on opens a lobby on
+  the relay server; friends pick it in *Join Game > Find Online Lobbies* (or the **Online** tab). The
+  game's UDP traffic goes through the relay, so nobody forwards ports. The public server is
+  **doom.pi-mole.com** (also a live view of the games in the browser); any
+  [NotBlood Chosen relay](https://github.com/AdrianPol-projects/NotBlood-Chosen/blob/main/SERVER.md)
+  works (**Online** tab: *Server*, *Key*; *Lobby Password* for a private lobby).
+- **Bots**: *Bots* and *Bot Skill* in *Create Game* fill the free player slots (Doom has 4). Start a
+  game alone with bots for a deathmatch or co-op game with them; in a network game the bots play on
+  every machine alike (they are computed from the game state, so they stay in sync, also with Woof!'s
+  rollback netcode). They fight with the weapon that suits the distance, strafe, pick up items, open
+  doors, follow you in co-op and come back after dying.
+- **Live dashboard**: the host sends players, health, armor, frags and positions to the relay's page.
+
+You need the game files: `DOOM.WAD`, `DOOM2.WAD`, `TNT.WAD`, `PLUTONIA.WAD` (Steam, GOG, the CD), or
+the free `freedoom1.wad` / `freedoom2.wad`. Everybody in a lobby needs the same IWAD and Doom Chosen
+version; lobbies only list Doom Chosen games of the same game.
+
+> **Status: test builds** (Windows x64, Linux x86_64 AppImage, macOS universal) from
+> `.github/workflows/build.yml`; versions are on [Releases](https://github.com/AdrianPol-projects/Doom-Chosen/releases).
+> The lobby code is tested against a real relay (`src/chosen/test/run_test.sh`), Woof!'s demo tests
+> run on every build, the bots are only compiled: nobody has played them yet.
+
+## Files
+
+| | |
+| --- | --- |
+| `src/chosen/` | the relay client and lobby logic shared by the Chosen ports (MIT, `src/chosen/LICENSE`) |
+| `src/ch_online.c` | the lobbies in Woof!'s Multiplayer menu, dashboard stats |
+| `src/ch_bot.c` | the bots; hooked into `G_Ticker` (`g_game.c`), the game settings (`nw_defs.h`, `nw_structrw.c`, `d_net.c`) and the rollback prediction (`d_rollback.c`) |
+
+## Next
+
+1. Play it: an online game with bots between two machines.
+2. Android (Woof! has no Android build yet: SDL3 app project and touch controls).
+3. Bots: lifts, keys and switches on purpose (they now only press use at walls), more than 4 players.
+
+## Licenses
+
+Woof! and the rest of the engine: GPL 2 (`COPYING`). Doom Chosen's own files (`src/chosen/`,
+`src/ch_bot.*`, `src/ch_online.*`): MIT. No game data is included. Doom is a trademark of id Software;
+this project isn't made or endorsed by id Software.
+
+Credits: Woof! by Fabian Greffrath, Roman Fomin and contributors (based on WinMBF, Boom, MBF, Chocolate
+Doom and PrBoom+), Doom by id Software.
