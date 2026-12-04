@@ -23,6 +23,9 @@
 #  include <windows.h>
 #endif
 
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
 #include <SDL3/SDL.h>
 
 #include <float.h>
@@ -905,6 +908,9 @@ void I_FinishUpdate(void)
     }
 
     SDL_RenderPresent(renderer);
+#ifdef __EMSCRIPTEN__
+    emscripten_sleep(0);  // Doom Chosen's web version: back to the browser once a frame
+#endif
 
     PROF_FRAME_MARK;
 
@@ -1485,6 +1491,9 @@ static void InitGraphicsMode(void)
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL_RenderClear(renderer);
     SDL_RenderPresent(renderer);
+#ifdef __EMSCRIPTEN__
+    emscripten_sleep(0);  // Doom Chosen's web version: back to the browser once a frame
+#endif
 
     I_Printf(VB_DEBUG, "SDL %d.%d.%d (%s) render driver: %s (%s)",
              SDL_MAJOR_VERSION, SDL_MINOR_VERSION, SDL_MICRO_VERSION,

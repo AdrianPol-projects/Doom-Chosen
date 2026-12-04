@@ -18,6 +18,9 @@
 
 thread_t *I_ThreadCreate(threadfunc_t runfunc, const char *name, void *userdata)
 {
+#ifdef __EMSCRIPTEN__
+    return NULL;  // Doom Chosen's web version has no threads
+#endif
     return SDL_CreateThread(runfunc, name, userdata);
 }
 

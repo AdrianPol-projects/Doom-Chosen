@@ -152,8 +152,18 @@ set(CMAKE_FIND_FRAMEWORK NEVER)
 
 # Library requirements.
 find_package(SDL3 3.4.0 REQUIRED)
-find_package(SDL3_net REQUIRED)
-find_package(OpenAL REQUIRED)
+if(EMSCRIPTEN)
+    # Doom Chosen's web version: datagrams through src/nw_web.c, Emscripten's OpenAL
+    add_library(OpenAL::OpenAL INTERFACE IMPORTED)
+    set_target_properties(OpenAL::OpenAL PROPERTIES
+        INTERFACE_INCLUDE_DIRECTORIES "${EMSCRIPTEN_SYSROOT}/include/AL"
+        INTERFACE_LINK_LIBRARIES "-lopenal")
+    set(OPENAL_FOUND TRUE)
+    set(OPENAL_VERSION_STRING "1.1")
+else()
+    find_package(SDL3_net REQUIRED)
+    find_package(OpenAL REQUIRED)
+endif()
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     find_package(ALSA REQUIRED)
 endif()

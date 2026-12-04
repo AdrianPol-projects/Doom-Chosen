@@ -231,6 +231,12 @@ target_link_libraries(chosen PRIVATE Threads::Threads)
 if(WIN32)
     target_link_libraries(chosen PRIVATE ws2_32)
 endif()
+if(EMSCRIPTEN)
+    target_sources(chosen PRIVATE chosen/webnet.cpp)
+    # the browser: nw_web.c instead of SDL3_net
+    list(REMOVE_ITEM WOOF_SOURCES nw_sdl.c)
+    list(APPEND WOOF_SOURCES nw_web.c)
+endif()
 
 # Standard target definition
 add_executable(woof ${WOOF_SOURCES})
@@ -267,7 +273,7 @@ endif()
 target_link_libraries(
     woof
     PRIVATE SDL3::SDL3
-            SDL3_net::SDL3_net
+            $<$<NOT:$<BOOL:${EMSCRIPTEN}>>:SDL3_net::SDL3_net>
             OpenAL::OpenAL
             libebur128::libebur128
             yyjson::yyjson
@@ -281,6 +287,18 @@ target_link_libraries(
             opl
             clap
 )
+
+# Doom Chosen's web version: a module the Chosen web launcher starts (the player's WADs are written into
+# /doom before main runs; settings and saves stay in IndexedDB at /libsdl, SDL's pref path)
+if(EMSCRIPTEN)
+    set_target_properties(woof PROPERTIES SUFFIX ".js")
+    target_link_options(woof PRIVATE
+        -sASYNCIFY=1 -sASYNCIFY_STACK_SIZE=262144 -sSTACK_SIZE=2097152
+        -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=134217728
+        -sMODULARIZE=1 -sEXPORT_ES6=1 -sEXPORT_NAME=woof -sENVIRONMENT=web -sFORCE_FILESYSTEM=1
+        -sEXPORTED_RUNTIME_METHODS=FS,IDBFS,addRunDependency,removeRunDependency
+        -sEXIT_RUNTIME=1 -lidbfs.js -lwebsocket.js -lopenal)
+endif()
 
 # Some platforms require standard libraries to be linked against.
 if(HAVE_LIBM)

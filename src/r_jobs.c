@@ -86,6 +86,9 @@ static int JobThreadRun(void *data)
 
 void R_JobsInit(int numthreads)
 {
+#ifdef __EMSCRIPTEN__
+    numthreads = 0;  // Doom Chosen's web version has no threads
+#endif
     if (numthreads < 0)
     {
         numthreads = 0;

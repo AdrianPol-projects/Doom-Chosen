@@ -199,9 +199,28 @@ jobs:
           name: ${{ matrix.config.artifact-name }}
           path: ${{ matrix.config.artifact-path }}
 
+  # the web version (the relay serves it at /play/): Woof! with SDL3 from vcpkg (wasm32-emscripten)
+  web:
+    name: Web (WebAssembly)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 4.0.15
+      - name: Build
+        run: |
+          sudo apt-get update && sudo apt-get install -y ninja-build zip
+          sh scripts/build-web.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Web
+          path: DoomChosen-*-web.zip
+          if-no-files-found: error
+
   release:
     name: Release
-    needs: [build]
+    needs: [build, web]
     # the macOS runners are sometimes cancelled: release Windows and Linux anyway
     if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') }}
     runs-on: ubuntu-latest
@@ -217,6 +236,7 @@ jobs:
         run: |
           mkdir dist
           cp artifacts/Win-64/*.zip dist/DoomChosen-windows-x64.zip
+          cp artifacts/Web/*.zip dist/
 
       - uses: softprops/action-gh-release@v2
         with:
