@@ -17,6 +17,7 @@
 //
 //-----------------------------------------------------------------------------
 
+#include "ch_modes.h"
 #include "ch_bot.h"
 #include <ctype.h>
 #include <stdarg.h>
@@ -3176,6 +3177,10 @@ void G_Ticker(void)
       if (!timingdemo && !paused && !netgame
           && gamestate == GS_LEVEL && gameaction == ga_nothing)
         G_SaveAutoKeyframe();
+
+      // Doom Chosen: the match type's rules (ch_modes.c), the same on every machine
+      if (gamestate == GS_LEVEL)
+        CH_ModeTick();
 
       // get commands, check consistancy, and build new consistancy check
       int buf = (gametic/ticdup)%BACKUPTICS;

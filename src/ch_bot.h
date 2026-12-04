@@ -16,7 +16,7 @@
 extern int ch_bots;
 extern int ch_bot_skill;
 
-// game settings of a network game: slots num_players.. become bots ("packed" = bots | skill << 4)
+// game settings of a network game: slots num_players.. become bots ("packed" = bots | skill << 4 | match << 6)
 void CH_BotSetup(int num_players, int packed);
 int CH_BotPacked(void);   // ch_bots and ch_bot_skill for the game settings
 

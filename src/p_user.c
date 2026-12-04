@@ -19,6 +19,7 @@
 //
 //-----------------------------------------------------------------------------
 
+#include "ch_modes.h"
 #include <stdlib.h>
 
 #include "d_event.h"
@@ -321,7 +322,8 @@ void P_DeathThink (player_t* player)
     if (player->damagecount)
       player->damagecount--;
 
-  if (player->cmd.buttons & BT_USE)
+  // Doom Chosen: who is out of a Last Man Standing round stays down
+  if (player->cmd.buttons & BT_USE && CH_ModeMayRespawn(player))
   {
     player->playerstate = PST_REBORN;
   }

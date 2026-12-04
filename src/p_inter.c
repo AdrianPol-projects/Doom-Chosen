@@ -17,6 +17,7 @@
 //
 //-----------------------------------------------------------------------------
 
+#include "ch_modes.h"
 #include "p_inter.h"
 
 #include "am_map.h"
@@ -662,6 +663,10 @@ static void P_KillMobj(mobj_t *source, mobj_t *inflictor, mobj_t *target, method
 
   // killough 8/29/98: remove from threaded list
   P_UpdateThinker(&target->thinker);
+
+  // Doom Chosen: in Last Man Standing a death without a player to blame costs a life too
+  if (target->player && !(source && source->player))
+    CH_ModeWorldDeath(target->player);
 
   if (source && source->player)
     {

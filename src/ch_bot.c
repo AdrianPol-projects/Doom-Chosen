@@ -8,6 +8,7 @@
 // use at walls (doors, lifts). Dead bots press use to come back.
 //
 
+#include "ch_modes.h"
 #include <stdlib.h>
 
 #include "ch_bot.h"
@@ -35,6 +36,7 @@ void CH_BotSetup(int num_players, int packed)
 {
     int bots = packed & 15;
     ch_bot_skill = (packed >> 4) & 3;
+    ch_match_running = (packed >> 6) & 3;
     for (int i = 0; i < MAXPLAYERS; i++)
     {
         bot_slot[i] = i >= num_players && i < num_players + bots;
@@ -47,7 +49,7 @@ void CH_BotSetup(int num_players, int packed)
 
 int CH_BotPacked(void)
 {
-    return (ch_bots & 15) | ((ch_bot_skill & 3) << 4);
+    return (ch_bots & 15) | ((ch_bot_skill & 3) << 4) | ((ch_match & 3) << 6);
 }
 
 boolean CH_IsBot(int player)

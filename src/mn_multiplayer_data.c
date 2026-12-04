@@ -102,6 +102,7 @@ static const char *game_type_strings[] = {
 };
 
 static const char *bot_skill_strings[] = {"Easy", "Normal", "Hard", "Nightmare"};
+static const char *match_strings[] = {"Deathmatch", "Gun Game", "Last Man Standing"};
 
 static mn_item_t create_items[] = {
     MN_CHOICE("Game Type", "deathmatch", game_type_strings, 15,
@@ -146,6 +147,10 @@ static mn_item_t create_items[] = {
            "at most). Start a game alone with bots for a match against them."),
     MN_CHOICE("Bot Skill", "bot_skill", bot_skill_strings, 10,
               "Bot Skill:\n\nHow fast the bots turn, aim and shoot."),
+    MN_CHOICE("Match", "match", match_strings, 18,
+              "Match:\n\nDeathmatch games only. Gun Game: every kill gives the next "
+              "weapon, a fist kill wins. Last Man Standing: 3 lives each, the last "
+              "one left wins the round."),
     MN_GAP(6),
     MN_ACTION("Start Game", MP_CreateGame,
               "Start a server with the currently loaded WADs."),

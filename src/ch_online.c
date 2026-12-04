@@ -3,6 +3,7 @@
 // See ch_online.h; the lobby protocol is in chosen/chosen_online.cpp.
 //
 
+#include "ch_modes.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -37,6 +38,8 @@ void CH_BindVariables(void)
     M_BindBool("online_lobby", &online_lobby, NULL, true, wad_no,
                "Create Game also opens a lobby on the relay server (no port forwarding)");
     M_BindNum("bots", &ch_bots, NULL, 0, 0, MAXPLAYERS - 1, wad_no, "Bots in new network games");
+    M_BindNum("match", &ch_match, NULL, 0, 0, 2, wad_no,
+              "Match type of new deathmatch network games (0 deathmatch, 1 gun game, 2 last man standing)");
     M_BindNum("bot_skill", &ch_bot_skill, NULL, 1, 0, 3, wad_no, "Skill of the bots (0 easy - 3 nightmare)");
 }
 

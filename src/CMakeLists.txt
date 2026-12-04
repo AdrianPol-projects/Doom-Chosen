@@ -3,6 +3,7 @@ include(WoofSettings)
 set(WOOF_SOURCES
     ch_bot.c               ch_bot.h
     ch_online.c            ch_online.h
+    ch_modes.c             ch_modes.h
     am_map.c               am_map.h
     am_def.c
     d_demoloop.c           d_demoloop.h
