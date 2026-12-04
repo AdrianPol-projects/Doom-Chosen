@@ -17,6 +17,7 @@
 #include "hu_message.h"
 #include "i_printf.h"
 #include "m_config.h"
+#include "m_argv.h"
 #include "m_misc.h"
 #include "mp_start.h"
 #include "nw_client.h"
@@ -28,6 +29,8 @@ static const char *online_server = "";
 static const char *online_key = "";
 static const char *online_password = "";
 static boolean online_lobby;
+static int online_join_policy;  // 0 anybody can join the running game, 1 the host lets each in, 2 locked
+static const char *const join_policies[] = {"open", "ask", "closed"};
 
 void CH_BindVariables(void)
 {
@@ -37,6 +40,8 @@ void CH_BindVariables(void)
     M_BindStr("online_password", &online_password, "", wad_no, "Password of a private online lobby");
     M_BindBool("online_lobby", &online_lobby, NULL, true, wad_no,
                "Create Game also opens a lobby on the relay server (no port forwarding)");
+    M_BindNum("online_join_policy", &online_join_policy, NULL, 0, 0, 2, wad_no,
+              "Who may join your lobby's running game (0 anybody, 1 you let each player in, 2 locked)");
     M_BindNum("bots", &ch_bots, NULL, 0, 0, MAXPLAYERS - 1, wad_no, "Bots in new network games");
     M_BindNum("match", &ch_match, NULL, 0, 0, 2, wad_no,
               "Match type of new deathmatch network games (0 deathmatch, 1 gun game, 2 last man standing)");
@@ -173,6 +178,7 @@ static void Command(int argc, const char *a0, const char *a1, const char *a2, co
     Chosen_SetServer(online_server);
     Chosen_SetKey(online_key);
     Chosen_SetPassword(online_password);
+    Chosen_SetJoinPolicy(join_policies[online_join_policy]);
     Chosen_Command(argc, argv);
 }
 
@@ -183,11 +189,33 @@ void CH_OnlineInit(void)
         Print, PlayerName, GameDir, NW_SDL_Port, HostStart, ConnectTo, Chat, Stats,
     };
     Chosen_Init(&engine);
+
+    // -online_join "lobby": straight into a lobby (the server's web page links games this way)
+    int p = M_CheckParmWithArgs("-online_join", 1);
+    if (p)
+    {
+        CH_JoinLobby(myargv[p + 1]);
+    }
 }
 
 void CH_OnlineFrame(void)
 {
+    // the menu's "Join During Game" changed while hosting: the relay hears it
+    if (strcmp(Chosen_GetJoinPolicy(), join_policies[online_join_policy]))
+    {
+        Chosen_SetJoinPolicy(join_policies[online_join_policy]);
+    }
     Chosen_Frame();
+}
+
+const char *CH_JoinRequest(void)
+{
+    return Chosen_JoinRequest();
+}
+
+void CH_AnswerJoin(boolean yes)
+{
+    Chosen_AnswerJoin(yes);
 }
 
 void CH_HostLobby(void)

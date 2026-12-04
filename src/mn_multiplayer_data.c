@@ -103,6 +103,7 @@ static const char *game_type_strings[] = {
 
 static const char *bot_skill_strings[] = {"Easy", "Normal", "Hard", "Nightmare"};
 static const char *match_strings[] = {"Deathmatch", "Gun Game", "Last Man Standing"};
+static const char *join_policy_strings[] = {"Anybody", "Host Lets In", "Locked"};
 static const char *continue_strings[] = {"New Game", "Save Slot 1", "Save Slot 2", "Save Slot 3", "Save Slot 4",
                                          "Save Slot 5", "Save Slot 6", "Save Slot 7", "Save Slot 8"};
 
@@ -146,6 +147,9 @@ static mn_item_t create_items[] = {
               "Online Lobby:\n\nOpen a lobby on the Doom Chosen relay server "
               "(see the Online tab), so friends join from Find Online Lobbies "
               "without port forwarding."),
+    MN_CHOICE("Join During Game", "online_join_policy", join_policy_strings, 14,
+              "Join During Game:\n\nWho may join your lobby's running game. Anybody; "
+              "Host Lets In: Online tab > Let Waiting Player In; Locked: nobody."),
     MN_GAP(6),
     MN_TITLE("Bots"),
     MN_NUM("Bots", "bots", NULL,
@@ -176,6 +180,12 @@ static mn_item_t online_items[] = {
     MN_GAP(6),
     MN_ACTION("Find Online Lobbies", MP_FindOnlineLobbies,
               "List the lobbies on the relay server and join one."),
+    MN_GAP(6),
+    MN_ACTION("Let Waiting Player In", MP_AllowJoin,
+              "Your lobby (Join During Game: Host Lets In): let the player who "
+              "asked in."),
+    MN_ACTION("Turn Waiting Player Away", MP_DenyJoin,
+              "Your lobby: the player who asked stays out."),
 };
 
 static mn_item_t join_items[] = {

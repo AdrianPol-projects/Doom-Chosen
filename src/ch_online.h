@@ -12,7 +12,7 @@
 #include "doomtype.h"
 
 #define CHOSEN_NAME "Doom Chosen"
-#define CHOSEN_VERSION "1.2"
+#define CHOSEN_VERSION "1.3"
 #ifndef CHOSEN_PUBLIC_SERVER
 #define CHOSEN_PUBLIC_SERVER "doom.pi-mole.com"
 #endif
@@ -33,6 +33,9 @@ boolean CH_ListDone(void);
 boolean CH_GetLobby(int index, char *name, int name_size, char *host, int host_size, int *players, int *max_players,
                     boolean *locked);
 void CH_JoinLobby(const char *name);
+// host, "Join During Game: Host Lets In": the oldest player waiting ("" when nobody waits), the answer
+const char *CH_JoinRequest(void);
+void CH_AnswerJoin(boolean yes);
 
 const char *CH_OnlineState(void);   // the last message, for the wait screen
 boolean CH_InLobby(void);

@@ -33,5 +33,7 @@ void MP_CreateGame(void);
 void MP_FindLANServers(void);
 void MP_FindInternetServers(void);
 void MP_FindOnlineLobbies(void);   // Doom Chosen
+void MP_AllowJoin(void);           // Doom Chosen: let the waiting player in
+void MP_DenyJoin(void);
 
 #endif

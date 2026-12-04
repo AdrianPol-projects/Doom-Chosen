@@ -36,6 +36,25 @@ version; lobbies only list Doom Chosen games of the same game.
 > The lobby code is tested against a real relay (`src/chosen/test/run_test.sh`), Woof!'s demo tests
 > run on every build, the bots are only compiled: nobody has played them yet.
 
+## Public online lobbies
+
+Anybody can play online, with no account, no key and no port forwarding: the public server
+**[doom.pi-mole.com](https://doom.pi-mole.com/)** keeps a list of lobbies that everyone sees and can join. Desktop and browser players play
+together (everybody needs the same version).
+
+- **Host a lobby:** Options › Multiplayer › **Create Game** with *Online Lobby* on (bots, match type and *Join During Game* are there too). In a web browser: open **https://doom.pi-mole.com/play/**, pick your game files once
+  (they stay in the browser), then host the same way.
+- **Join a lobby:** Options › Multiplayer › Join Game › **Find Online Lobbies**, then pick a lobby. Or open **https://doom.pi-mole.com/**, the live page with every lobby, and click
+  **Join in browser** under one: the game starts in the browser and goes straight into that lobby.
+- **Lobby settings** (the host):
+  - **Password** (optional): makes the lobby private: only players who type the same password get in.
+  - **Join during game:** *anybody* can join the running game, *the host lets them in* (each player waits until
+    you answer: Multiplayer › Online › *Let Waiting Player In* / *Turn Waiting Player Away*), or *locked* (nobody new gets in).
+- **Limits:** the server is a small Raspberry Pi, so it runs at most **4 public lobbies of this game at once**
+  (and a limited number of players). When they are all taken, a new lobby says the server is busy: try again later.
+  Whoever has the server's **key** (Multiplayer › Online › *Key*) can always host and connect, even when the public slots are full.
+
+
 ## Files
 
 | | |

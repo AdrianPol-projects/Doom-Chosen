@@ -484,6 +484,27 @@ void MP_FindOnlineLobbies(void)
     StartQuery(2);
 }
 
+// Doom Chosen: the host answers a player who wants to join the running game
+void MP_AllowJoin(void)
+{
+    if (!CH_JoinRequest()[0])
+    {
+        M_StartMessage("Nobody is waiting to join.\n\n" PRESSKEY, NULL, false);
+        return;
+    }
+    CH_AnswerJoin(true);
+    MN_CloseMenu();
+}
+
+void MP_DenyJoin(void)
+{
+    if (CH_JoinRequest()[0])
+    {
+        CH_AnswerJoin(false);
+    }
+    MN_CloseMenu();
+}
+
 //
 // Actions
 //
