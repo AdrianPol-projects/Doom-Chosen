@@ -156,7 +156,9 @@ if(EMSCRIPTEN)
     # Doom Chosen's web version: datagrams through src/nw_web.c, Emscripten's OpenAL
     add_library(OpenAL::OpenAL INTERFACE IMPORTED)
     set_target_properties(OpenAL::OpenAL PROPERTIES
-        INTERFACE_INCLUDE_DIRECTORIES "${EMSCRIPTEN_SYSROOT}/include/AL"
+        # OpenAL Soft's headers (scripts/build-web.sh fetches them): Emscripten's lack the EFX types; EFX itself is
+        # only used when the device offers it, which Emscripten's OpenAL doesn't
+        INTERFACE_INCLUDE_DIRECTORIES "${WEB_OPENAL_INCLUDE}"
         INTERFACE_LINK_LIBRARIES "-lopenal")
     set(OPENAL_FOUND TRUE)
     set(OPENAL_VERSION_STRING "1.1")

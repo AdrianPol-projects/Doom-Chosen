@@ -8,7 +8,14 @@ ROOT=$(pwd)
 VCPKG=${VCPKG_INSTALLATION_ROOT:-$VCPKG_ROOT}
 VERSION=$(sed -n 's/#define CHOSEN_VERSION "\(.*\)"/\1/p' src/ch_online.h)
 
-cmake -S . -B build/web -G Ninja -DCMAKE_BUILD_TYPE=Release \
+# OpenAL Soft's headers (the EFX types the sound code is compiled with)
+AL=$ROOT/build/openal-include
+mkdir -p "$AL"
+for h in al.h alc.h alext.h efx.h efx-presets.h; do
+    [ -f "$AL/$h" ] || curl -fsSL -o "$AL/$h" "https://raw.githubusercontent.com/kcat/openal-soft/1.24.3/include/AL/$h"
+done
+
+cmake -S . -B build/web -DWEB_OPENAL_INCLUDE="$AL" -G Ninja -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_TOOLCHAIN_FILE="$VCPKG/scripts/buildsystems/vcpkg.cmake" \
     -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE="$EMSDK/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake" \
     -DVCPKG_TARGET_TRIPLET=wasm32-emscripten \
