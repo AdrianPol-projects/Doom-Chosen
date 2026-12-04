@@ -20,13 +20,16 @@ UMAPINFO, DEHACKED), with Woof!'s own multiplayer menu and network code, plus:
   every machine alike (they are computed from the game state, so they stay in sync, also with Woof!'s
   rollback netcode). They fight with the weapon that suits the distance, strafe, pick up items, open
   doors, follow you in co-op and come back after dying.
+- **Match types** (*Match* in *Create Game*, deathmatch games): **Gun Game** (every kill gives the next weapon,
+  pistol to fist; a fist kill wins) and **Last Man Standing** (3 lives each; who is out stays down; the last one
+  left wins the round). They are worked out from the players' frags, so every machine and every rollback agrees.
 - **Live dashboard**: the host sends players, health, armor, frags and positions to the relay's page.
 
 You need the game files: `DOOM.WAD`, `DOOM2.WAD`, `TNT.WAD`, `PLUTONIA.WAD` (Steam, GOG, the CD), or
 the free `freedoom1.wad` / `freedoom2.wad`. Everybody in a lobby needs the same IWAD and Doom Chosen
 version; lobbies only list Doom Chosen games of the same game.
 
-> **Status: test builds** (Windows x64, Linux x86_64 AppImage, macOS universal) from
+> **Status: test builds** (Windows x64 for now) from
 > `.github/workflows/build.yml`; versions are on [Releases](https://github.com/AdrianPol-projects/Doom-Chosen/releases).
 > The lobby code is tested against a real relay (`src/chosen/test/run_test.sh`), Woof!'s demo tests
 > run on every build, the bots are only compiled: nobody has played them yet.
