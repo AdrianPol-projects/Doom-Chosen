@@ -12,7 +12,7 @@
 #include "doomtype.h"
 
 #define CHOSEN_NAME "Doom Chosen"
-#define CHOSEN_VERSION "1.0"
+#define CHOSEN_VERSION "1.2"
 #ifndef CHOSEN_PUBLIC_SERVER
 #define CHOSEN_PUBLIC_SERVER "doom.pi-mole.com"
 #endif

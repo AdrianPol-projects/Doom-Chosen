@@ -23,6 +23,8 @@ UMAPINFO, DEHACKED), with Woof!'s own multiplayer menu and network code, plus:
 - **Match types** (*Match* in *Create Game*, deathmatch games): **Gun Game** (every kill gives the next weapon,
   pistol to fist; a fist kill wins) and **Last Man Standing** (3 lives each; who is out stays down; the last one
   left wins the round). They are worked out from the players' frags, so every machine and every rollback agrees.
+- **Co-op saves**: saving in a network game saves on every player's machine at the same moment (Woof!'s
+  network saves); *Continue* in *Create Game* starts the network game from that save slot on every machine.
 - **Live dashboard**: the host sends players, health, armor, frags and positions to the relay's page.
 
 You need the game files: `DOOM.WAD`, `DOOM2.WAD`, `TNT.WAD`, `PLUTONIA.WAD` (Steam, GOG, the CD), or

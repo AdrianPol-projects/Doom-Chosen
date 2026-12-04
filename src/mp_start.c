@@ -16,6 +16,7 @@
 //  in-game waiting screen.
 //
 
+#include <stdlib.h>
 #include "ch_bot.h"
 #include "ch_online.h"
 #include "d_loop.h"
@@ -397,7 +398,18 @@ static void MP_FinishStart(void)
     gameaction = ga_nothing;
 
     G_ClearInput();
-    G_InitNew(startskill, startepisode, startmap, false);
+    // Doom Chosen: Continue in Create Game loads the save every machine made at the same tic
+    if (startloadgame >= 0 && startloadgame <= 77)
+    {
+        const int slot = startloadgame % 10, page = startloadgame / 10;
+        char *file = G_SaveGameName(slot, page);
+        G_LoadGame(file, slot, page, true);
+        free(file);
+    }
+    else
+    {
+        G_InitNew(startskill, startepisode, startmap, false);
+    }
 
     // The demo buffer is allocated when -record is parsed, but the header
     // is written here: the netgame and the player names are only final

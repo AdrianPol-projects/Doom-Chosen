@@ -103,6 +103,8 @@ static const char *game_type_strings[] = {
 
 static const char *bot_skill_strings[] = {"Easy", "Normal", "Hard", "Nightmare"};
 static const char *match_strings[] = {"Deathmatch", "Gun Game", "Last Man Standing"};
+static const char *continue_strings[] = {"New Game", "Save Slot 1", "Save Slot 2", "Save Slot 3", "Save Slot 4",
+                                         "Save Slot 5", "Save Slot 6", "Save Slot 7", "Save Slot 8"};
 
 static mn_item_t create_items[] = {
     MN_CHOICE("Game Type", "deathmatch", game_type_strings, 15,
@@ -119,6 +121,10 @@ static mn_item_t create_items[] = {
     MN_NUM("Episode", "episode", NULL,
            "Episode to start on (ignored for DOOM II and its add-ons)."),
     MN_NUM("Level Warp", "map", NULL, "Map to start on."),
+    MN_CHOICE("Continue", "mp_continue", continue_strings, 12,
+              "Continue:\n\nLoad a save slot on every machine when the game starts: "
+              "saving in a network game saves on every player's machine at once, so "
+              "everybody who played then has it."),
     MN_GAP(6),
     MN_TITLE("Rules"),
     MN_NUM("Time Limit", "timelimit", "min",

@@ -74,6 +74,7 @@ static int mp_timelimit;
 static boolean mp_nomonsters;
 static boolean mp_fastparm;
 static boolean mp_respawnparm;
+static int mp_continue;  // Doom Chosen: 0 a new game, 1-8 load that save slot on every machine
 
 static mp_server_t *servers;
 static boolean rebuild_needed;
@@ -116,6 +117,9 @@ void MN_BindMultiplayerVariables(void)
                "Fast monsters in new network games");
     M_BindBool("respawnparm", &mp_respawnparm, NULL, false, wad_no,
                "Respawning monsters in new network games");
+    M_BindNum("mp_continue", &mp_continue, NULL, 0, 0, 8, wad_no,
+              "New network games: 0 start a new game, 1-8 continue that save slot (every player has it "
+              "when they were in the game that saved it)");
 }
 
 void MP_ApplyCreateSettings(void)
@@ -128,6 +132,8 @@ void MP_ApplyCreateSettings(void)
     nomonsters = mp_nomonsters;
     fastparm = mp_fastparm;
     respawnparm = mp_respawnparm;
+    // Doom Chosen: a saved network game goes on (every machine saved it at the same tic)
+    startloadgame = mp_continue > 0 ? mp_continue - 1 : -1;
 }
 
 //
