@@ -10,6 +10,8 @@
 // on the side. Winning a round clears the frags, which starts the next one.
 //
 
+#include <string.h>
+
 #include "ch_bot.h"
 #include "ch_modes.h"
 #include "d_player.h"
