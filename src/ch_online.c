@@ -190,6 +190,13 @@ void CH_OnlineInit(void)
     };
     Chosen_Init(&engine);
 
+    // -online_key KEY: the server key (the web version passes the one its server's page remembers)
+    int k = M_CheckParmWithArgs("-online_key", 1);
+    if (k)
+    {
+        online_key = myargv[k + 1];
+    }
+
     // -online_join "lobby": straight into a lobby (the server's web page links games this way)
     int p = M_CheckParmWithArgs("-online_join", 1);
     if (p)

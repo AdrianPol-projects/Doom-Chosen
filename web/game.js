@@ -8,6 +8,7 @@ window.CHOSEN_GAME = {
     root: '/doom',
     saves: '/libsdl',
     joinArgs: function (name) { return ['-online_join', name]; },
+    keyArgs: function (key) { return ['-online_key', key]; },
     // Woof!'s own resources (woof.pk3), next to the program
     extra: [{ url: 'woof.pk3', path: '/woof.pk3' }],
     needed: [{ test: new RegExp('^(' + DOOM_IWADS.join('|').replace(/\./g, '\.') + ')$', 'i') }],
